@@ -1254,3 +1254,34 @@ p {
     font-size: 2.5rem;
   }
 }
+
+/* Horizontal project carousel */
+.projects-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: 44%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 1rem;
+}
+
+.project-card {
+  min-height: 240px;
+  padding: 2rem;
+  justify-content: flex-start;
+  scroll-snap-align: start;
+}
+
+.project-number {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-auto-columns: 85%;
+  }
+
+  .project-card {
+    padding: 1.5rem;
+  }
+}
