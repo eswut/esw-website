@@ -114,12 +114,38 @@ const events = [
 
 const projects = [
 
-  {
-    name: "Aquaponics",
+ {
+  name: "Aquaponics",
 
-    description:
-      "Explore sustainable food systems through hands-on aquaponics design, experimentation, and education."
-  },
+  photo: "media/projects/aquaponics.jpg",
+
+  alt: "ESW aquaponics growing system",
+
+  description:
+    "Explore sustainable food systems through hands-on aquaponics design, experimentation, and education.",
+
+  details: `
+    OUR PROJECT
+
+    Write your full project description here.
+
+    THE CHALLENGE
+
+    Explain the environmental problem you are addressing.
+
+    OUR APPROACH
+
+    Describe your engineering design and solutions.
+
+    CURRENT PROGRESS
+
+    Explain what your team has accomplished so far.
+
+    GET INVOLVED
+
+    Include meeting information and how to join.
+  `
+},
 
   {
     name: "Community Engineering",
