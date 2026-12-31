@@ -248,6 +248,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const frame = document.createElement("span");
     frame.className = "esw-project-image";
 
+    if (project.name === "Aquaponics") {
+
+  frame.style.backgroundImage =
+    'url("https://eswutaustin.com/media/projects/aquaponics/aquaponics%20front.jpg")';
+
+  frame.style.backgroundSize = "cover";
+  frame.style.backgroundPosition = "center";
+  frame.style.backgroundRepeat = "no-repeat";
+
+  return frame;
+
+}
+
     if (project.photo) {
 
       const image = document.createElement("img");
