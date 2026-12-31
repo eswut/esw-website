@@ -20,6 +20,325 @@
   >
 
   <link rel="stylesheet" href="style.css">
+
+<!-- =========================================
+     ESW PROJECT GALLERY
+     ========================================= -->
+
+<style>
+
+.esw-gallery [hidden] {
+  display: none;
+}
+
+/* Navigation arrows */
+
+.esw-arrows {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.esw-arrows button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--forest);
+  background: transparent;
+  color: var(--forest);
+  font-size: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.esw-arrows button:hover {
+  background: var(--forest);
+  color: white;
+}
+
+/* Horizontally scrolling gallery */
+
+.esw-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 6px 6px 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sage) transparent;
+}
+
+/* Individual project cards */
+
+.esw-card {
+  flex: 0 0 29%;
+  min-width: 0;
+  scroll-snap-align: start;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--brown-dark);
+
+  transition: color 0.25s ease;
+}
+
+.esw-card:hover {
+  color: var(--forest);
+}
+
+/* Project images */
+
+.esw-project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--sage-light);
+  margin-bottom: 18px;
+}
+
+.esw-project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.esw-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Expanded project view */
+
+.esw-detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+}
+
+.esw-detail-layout h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.05em;
+  margin-bottom: 1.5rem;
+}
+
+.esw-detail-layout p {
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+/* Back button */
+
+.esw-back {
+  border: none;
+  background: transparent;
+  color: var(--forest);
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  padding: 0;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+
+  .esw-card {
+    flex-basis: 42%;
+  }
+
+  .esw-detail-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  .esw-card {
+    flex-basis: 82%;
+    font-size: 1.3rem;
+  }
+
+  .esw-track {
+    gap: 16px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .esw-card:hover img {
+    transform: none;
+  }
+
+}
+
+</style>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const grid = document.getElementById("projects-grid");
+
+  if (!grid || typeof projects === "undefined"
+      || !Array.isArray(projects) || !projects.length) return;
+
+  grid.className = "esw-gallery";
+
+  grid.innerHTML = `
+
+    <div class="esw-arrows">
+      <button type="button" aria-label="Previous projects">←</button>
+      <button type="button" aria-label="Next projects">→</button>
+    </div>
+
+    <div class="esw-track"></div>
+
+    <div class="esw-detail" hidden>
+
+      <button type="button" class="esw-back">
+        ← Back to projects
+      </button>
+
+      <div class="esw-detail-layout">
+
+        <div class="esw-detail-photo"></div>
+
+        <div>
+          <h3></h3>
+          <p></p>
+        </div>
+
+      </div>
+
+    </div>
+  `;
+
+  const track = grid.querySelector(".esw-track");
+  const arrows = grid.querySelector(".esw-arrows");
+  const detail = grid.querySelector(".esw-detail");
+  const back = grid.querySelector(".esw-back");
+
+  let previousCard;
+  let scrollPosition = 0;
+
+  function createImage(project) {
+
+    const frame = document.createElement("span");
+    frame.className = "esw-project-image";
+
+    if (project.photo) {
+
+      const image = document.createElement("img");
+
+      image.alt = project.alt || "";
+      image.loading = "lazy";
+
+      image.onerror = () => image.remove();
+
+      image.src = project.photo;
+
+      frame.appendChild(image);
+
+    }
+
+    return frame;
+
+  }
+
+  projects.forEach(project => {
+
+    const card = document.createElement("button");
+
+    card.type = "button";
+    card.className = "esw-card";
+
+    card.append(createImage(project), project.name);
+
+    card.addEventListener("click", () => {
+
+      previousCard = card;
+      scrollPosition = track.scrollLeft;
+
+      detail.querySelector("h3").textContent =
+        project.name;
+
+      detail.querySelector("p").textContent =
+        project.details || project.description;
+
+      detail.querySelector(".esw-detail-photo")
+        .replaceChildren(createImage(project));
+
+      track.hidden = true;
+      arrows.hidden = true;
+      detail.hidden = false;
+
+      back.focus();
+
+    });
+
+    track.appendChild(card);
+
+  });
+
+  arrows.querySelectorAll("button").forEach((button, index) => {
+
+    button.addEventListener("click", () => {
+
+      if (track.children.length < 2) return;
+
+      const distance =
+        track.children[1].offsetLeft -
+        track.children[0].offsetLeft;
+
+      track.scrollBy({
+        left: index === 0 ? -distance : distance,
+        behavior: window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth"
+      });
+
+    });
+
+  });
+
+  back.addEventListener("click", () => {
+
+    detail.hidden = true;
+    track.hidden = false;
+    arrows.hidden = false;
+
+    track.scrollLeft = scrollPosition;
+
+    previousCard.focus({ preventScroll: true });
+
+  });
+
+});
+
+</script>  
+  
 </head>
 
 <body>
