@@ -114,17 +114,17 @@ const events = [
 
 const projects = [
 
- {
+{
   name: "Aquaponics",
 
-  photo: "media/projects/aquaponics.jpg",
+  photo: "media/projects/aquaponics/aquaponics%20front.jpg",
 
-  alt: "ESW aquaponics growing system",
+  alt: "ESW Aquaponics Project",
 
   description:
     "Explore sustainable food systems through hands-on aquaponics design, experimentation, and education.",
-
-  details: `
+ 
+   details: `
     OUR PROJECT
 
     Write your full project description here.
