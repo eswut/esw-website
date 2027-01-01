@@ -114,58 +114,124 @@ const events = [
 
 const projects = [
 
-{
-  name: "Aquaponics",
-
-  photo: "media/projects/aquaponics/aquaponics%20front.jpg",
-
-  alt: "ESW Aquaponics Project",
-
-  description:
-    "Explore sustainable food systems through hands-on aquaponics design, experimentation, and education.",
- 
-   details: `
-    OUR PROJECT
-
-    Write your full project description here.
-
-    THE CHALLENGE
-
-    Explain the environmental problem you are addressing.
-
-    OUR APPROACH
-
-    Describe your engineering design and solutions.
-
-    CURRENT PROGRESS
-
-    Explain what your team has accomplished so far.
-
-    GET INVOLVED
-
-    Include meeting information and how to join.
-  `
-},
+  /* 01 — AQUAPONICS */
 
   {
-    name: "Community Engineering",
+    name: "Aquaponics",
+
+    photo: "media/projects/aquaponics/aquaponics%20front.jpg",
+
+    alt: "ESW Aquaponics Project",
 
     description:
-      "Work with communities to develop practical engineering solutions centered around local needs."
+      "Explore sustainable food systems through hands-on aquaponics design, experimentation, and education.",
+
+    details: `
+      OUR PROJECT
+
+      Write your full project description here.
+
+      THE CHALLENGE
+
+      Explain the environmental problem you are addressing.
+
+      OUR APPROACH
+
+      Describe your engineering design and solutions.
+
+      CURRENT PROGRESS
+
+      Explain what your team has accomplished so far.
+
+      GET INVOLVED
+
+      Include meeting information and how to join.
+    `
   },
 
-  {
-    name: "Campus Sustainability",
+  /* 02 — ECOBOTS */
 
-    description:
-      "Identify opportunities to make our campus more sustainable through research, design, and implementation."
+  {
+    name: "EcoBots",
+
+    photo: "",
+
+    alt: "",
+
+    description: "",
+
+    details: ""
   },
 
+  /* 03 — GLASS RECYCLING */
+
   {
-    name: "New Project",
+    name: "Glass Recycling",
+
+    photo: "",
+
+    alt: "",
+
+    description: "",
+
+    details: ""
+  },
+
+  /* 04 — STORMWATER FILTRATION */
+
+  {
+    name: "Stormwater Filtration",
+
+    photo: "",
+
+    alt: "",
+
+    description: "",
+
+    details: ""
+  },
+
+  /* 05 — SOLAR-POWERED SMOOTHIE CART */
+
+  {
+    name: "Solar-Powered Smoothie Cart",
+
+    photo: "",
+
+    alt: "",
+
+    description: "",
+
+    details: ""
+  },
+
+  /* 06 — NET PROJECT */
+
+  {
+    name: "NET Project",
+
+    photo: "",
+
+    alt: "",
+
+    description: "",
+
+    details: ""
+  },
+
+  /* 07 — HOW TO START A PROJECT */
+
+  {
+    name: "How to Start a Project",
+
+    photo: "",
+
+    alt: "",
 
     description:
-      "Have an idea? ESW gives students the opportunity to develop new sustainability projects and build a team."
+      "Have an idea for a new sustainability project?",
+
+    details: ""
   }
 
 ];
