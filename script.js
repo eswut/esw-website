@@ -621,3 +621,488 @@ document
 })();
 
   });
+
+
+
+/* =========================================================
+   CUSTOM LIVE GOOGLE CALENDAR EVENTS
+   ========================================================= */
+
+;(() => {
+
+  /* PASTE YOUR GOOGLE API KEY BETWEEN THE QUOTATION MARKS */
+
+  const apiKey = "PASTE_YOUR_API_KEY_HERE";
+
+  const calendarID = "eswutstorage@gmail.com";
+
+  const timeZone = "America/Chicago";
+
+  const eventCount = 3;
+
+
+  /* =========================================================
+     LOCATE EXISTING CALENDAR
+     ========================================================= */
+
+  const agenda = document.querySelector(
+    ".upcoming-panel .agenda-calendar"
+  );
+
+  if (!agenda) return;
+
+  const eventList = document.createElement("div");
+
+  eventList.className = "custom-event-list";
+
+
+  /* =========================================================
+     CUSTOM EVENT STYLING
+     ========================================================= */
+
+  const styles = document.createElement("style");
+
+  styles.textContent = `
+
+    .custom-event-list {
+
+      display: flex;
+
+      flex-direction: column;
+
+      flex: 1;
+
+      margin: 1rem 0;
+
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+
+    }
+
+    .custom-event {
+
+      display: grid;
+
+      grid-template-columns: 60px minmax(0, 1fr) 20px;
+
+      align-items: center;
+
+      gap: 1.5rem;
+
+      flex: 1;
+
+      padding: 2rem 0;
+
+      border-top: 1px solid rgba(255,255,255,0.25);
+
+      text-decoration: none;
+
+      color: var(--cream-light);
+
+      transition: opacity 0.25s ease;
+
+    }
+
+    .custom-event:hover {
+
+      opacity: 0.75;
+
+    }
+
+    .custom-event-date {
+
+      text-align: center;
+
+    }
+
+    .custom-event-month {
+
+      display: block;
+
+      font-size: 0.85rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.12em;
+
+      text-transform: uppercase;
+
+      color: var(--sage-light);
+
+      margin-bottom: 0.25rem;
+
+    }
+
+    .custom-event-day {
+
+      display: block;
+
+      font-family: "Manrope", sans-serif;
+
+      font-size: 2.4rem;
+
+      font-weight: 700;
+
+      line-height: 1;
+
+      letter-spacing: -0.04em;
+
+      color: var(--cream-light);
+
+    }
+
+    .custom-event-title {
+
+      display: block;
+
+      font-family: "Manrope", sans-serif;
+
+      font-size: 1.45rem;
+
+      font-weight: 700;
+
+      letter-spacing: -0.035em;
+
+      line-height: 1.25;
+
+      color: var(--cream-light);
+
+      margin-bottom: 0.5rem;
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .custom-event-time {
+
+      display: block;
+
+      font-size: 0.95rem;
+
+      line-height: 1.5;
+
+      color: var(--sage-light);
+
+      overflow-wrap: anywhere;
+
+    }
+
+    .custom-event-arrow {
+
+      font-size: 1.5rem;
+
+      color: var(--sage-light);
+
+      transition: transform 0.25s ease;
+
+    }
+
+    .custom-event:hover .custom-event-arrow {
+
+      transform: translate(3px, -3px);
+
+    }
+
+    .no-upcoming-events {
+
+      color: var(--sage-light);
+
+      font-size: 1.1rem;
+
+      padding: 2rem 0;
+
+    }
+
+    @media (max-width: 600px) {
+
+      .custom-event {
+
+        grid-template-columns: 45px minmax(0, 1fr) 16px;
+
+        gap: 1rem;
+
+        padding: 1.5rem 0;
+
+      }
+
+      .custom-event-day {
+
+        font-size: 2rem;
+
+      }
+
+      .custom-event-title {
+
+        font-size: 1.2rem;
+
+      }
+
+      .custom-event-time {
+
+        font-size: 0.9rem;
+
+      }
+
+    }
+
+  `;
+
+  document.head.appendChild(styles);
+
+
+  /* =========================================================
+     LOAD EVENTS FROM GOOGLE CALENDAR
+     ========================================================= */
+
+  async function loadCalendarEvents() {
+
+    if (document.hidden) return;
+
+    try {
+
+      const parameters = new URLSearchParams({
+
+        timeMin: new Date().toISOString(),
+
+        singleEvents: "true",
+
+        orderBy: "startTime",
+
+        maxResults: eventCount,
+
+        timeZone: timeZone
+
+      });
+
+      const url =
+        "https://www.googleapis.com/calendar/v3/calendars/" +
+        encodeURIComponent(calendarID) +
+        "/events?" +
+        parameters;
+
+      const response = await fetch(url, {
+
+        headers: {
+
+          "X-Goog-Api-Key": apiKey
+
+        }
+
+      });
+
+      if (!response.ok) {
+
+        throw new Error(
+          "Google Calendar error: " + response.status
+        );
+
+      }
+
+      const data = await response.json();
+
+      const upcomingEvents = data.items || [];
+
+      eventList.replaceChildren();
+
+
+      /* NO UPCOMING EVENTS */
+
+      if (upcomingEvents.length === 0) {
+
+        eventList.innerHTML = `
+
+          <p class="no-upcoming-events">
+            No upcoming events. Check back soon!
+          </p>
+
+        `;
+
+      }
+
+
+      /* CREATE EACH EVENT */
+
+      upcomingEvents.forEach(event => {
+
+        const start = new Date(
+
+          event.start.dateTime ||
+
+          event.start.date + "T12:00:00Z"
+
+        );
+
+        const month = start.toLocaleDateString("en-US", {
+
+          month: "short",
+
+          timeZone: timeZone
+
+        });
+
+        const day = start.toLocaleDateString("en-US", {
+
+          day: "2-digit",
+
+          timeZone: timeZone
+
+        });
+
+        const weekday = start.toLocaleDateString("en-US", {
+
+          weekday: "long",
+
+          timeZone: timeZone
+
+        });
+
+        const time = event.start.dateTime
+
+          ? start.toLocaleTimeString("en-US", {
+
+              hour: "numeric",
+
+              minute: "2-digit",
+
+              hour12: true,
+
+              timeZone: timeZone
+
+            })
+
+          : "All day";
+
+
+        /* CLEAN UP EVENT TITLES */
+
+        const originalTitle = event.summary || "ESW Event";
+
+        const tentative =
+          /^tentative\s*:/i.test(originalTitle) ||
+          event.status === "tentative";
+
+        const title = originalTitle
+
+          .replace(/^tentative\s*:\s*/i, "")
+
+          .replace(/!{2,}$/, "");
+
+
+        /* CREATE EVENT INFORMATION */
+
+        const information = [weekday, time];
+
+        if (tentative) {
+
+          information.push("Tentative");
+
+        }
+
+        if (event.location) {
+
+          information.push(event.location);
+
+        }
+
+
+        /* CREATE CLICKABLE EVENT */
+
+        const eventCard = document.createElement("a");
+
+        eventCard.className = "custom-event";
+
+        eventCard.href = event.htmlLink || agenda.src;
+
+        eventCard.target = "_blank";
+
+        eventCard.rel = "noopener noreferrer";
+
+        eventCard.innerHTML = `
+
+          <div class="custom-event-date">
+
+            <span class="custom-event-month"></span>
+
+            <span class="custom-event-day"></span>
+
+          </div>
+
+          <div class="custom-event-information">
+
+            <span class="custom-event-title"></span>
+
+            <span class="custom-event-time"></span>
+
+          </div>
+
+          <span class="custom-event-arrow" aria-hidden="true">
+            ↗
+          </span>
+
+        `;
+
+        eventCard.querySelector(
+          ".custom-event-month"
+        ).textContent = month;
+
+        eventCard.querySelector(
+          ".custom-event-day"
+        ).textContent = day;
+
+        eventCard.querySelector(
+          ".custom-event-title"
+        ).textContent = title;
+
+        eventCard.querySelector(
+          ".custom-event-time"
+        ).textContent = information.join(" · ");
+
+        eventList.appendChild(eventCard);
+
+      });
+
+
+      /* REPLACE WHITE GOOGLE AGENDA */
+
+      if (agenda.isConnected) {
+
+        agenda.replaceWith(eventList);
+
+      }
+
+    } catch (error) {
+
+      console.error("ESW Calendar:", error);
+
+      // Restore the original calendar if the API fails.
+
+      if (eventList.isConnected) {
+
+        eventList.replaceWith(agenda);
+
+      }
+
+    }
+
+  }
+
+
+  /* =========================================================
+     AUTOMATIC REFRESH EVERY FIVE MINUTES
+     ========================================================= */
+
+  loadCalendarEvents();
+
+  setInterval(loadCalendarEvents, 300000);
+
+  document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) {
+
+      loadCalendarEvents();
+
+    }
+
+  });
+
+})();
+
