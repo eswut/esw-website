@@ -1106,3 +1106,718 @@ document
 
 })();
 
+/* =========================================================
+   COMMUNITY POSTCARDS
+   ========================================================= */
+
+;(() => {
+
+  /* EDIT YOUR PHOTOS AND CAPTIONS HERE */
+
+  const photos = [
+
+    [
+      "media/community/hiking.jpg",
+      "A Saturday on the trail"
+    ],
+
+    [
+      "media/community/austin.jpg",
+      "Campus after dark"
+    ],
+
+    [
+      "media/community/workday.jpg",
+      "A day in the greenhouse"
+    ]
+
+  ];
+
+
+  /* =========================================================
+     CREATE POSTCARD SECTION
+     ========================================================= */
+
+  const grid = document.querySelector(
+    "#community .photo-grid"
+  );
+
+  if (!grid || photos.length < 3) return;
+
+  grid.parentElement.classList.add("esw-album");
+
+  grid.className = "album";
+
+  grid.innerHTML = `
+
+    <button
+      type="button"
+      class="deck"
+      aria-label="Show next postcard">
+    </button>
+
+    <div class="arrows">
+
+      <button
+        type="button"
+        aria-label="Previous postcard">
+        ←
+      </button>
+
+      <button
+        type="button"
+        aria-label="Next postcard">
+        →
+      </button>
+
+    </div>
+
+    <span role="status" class="album-status"></span>
+
+  `;
+
+
+  /* =========================================================
+     POSTCARD STYLING
+     ========================================================= */
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+
+    @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap');
+
+    #community {
+      overflow: clip;
+    }
+
+    .esw-album {
+
+      display: grid;
+
+      grid-template-columns: 0.86fr 1.14fr;
+
+      align-items: center;
+
+      gap: 6%;
+
+    }
+
+    .esw-album .community-heading {
+
+      margin: 0;
+
+    }
+
+    .esw-album h2 {
+
+      max-width: 6.6em;
+
+      text-wrap: balance;
+
+    }
+
+    .esw-album .community-heading p:last-child {
+
+      max-width: 43ch;
+
+    }
+
+    .esw-album .album {
+
+      min-width: 0;
+
+      text-align: center;
+
+    }
+
+    .album button {
+
+      background: none;
+
+      border: none;
+
+      color: #fff6e8;
+
+      cursor: pointer;
+
+      padding: 0;
+
+    }
+
+    .album button:focus-visible {
+
+      outline: 2px solid #e6bd85;
+
+      outline-offset: 8px;
+
+    }
+
+
+    /* POSTCARD STACK */
+
+    .album .deck {
+
+      display: block;
+
+      position: relative;
+
+      width: 91%;
+
+      margin: 5% auto 0;
+
+      aspect-ratio: 1.38;
+
+      isolation: isolate;
+
+      touch-action: pan-y pinch-zoom;
+
+      user-select: none;
+
+      container-type: inline-size;
+
+    }
+
+
+    /* INDIVIDUAL POSTCARDS */
+
+    .album .print {
+
+      position: absolute;
+
+      inset: 0;
+
+      background: #fff9eb;
+
+      padding: 2.5% 2.5% 0;
+
+      box-shadow:
+        0 9px 24px #1d0c0640,
+        0 2px 5px #0002;
+
+      border-radius: 3px;
+
+      pointer-events: none;
+
+    }
+
+
+    /* TEMPORARY LANDSCAPE IF PHOTO IS MISSING */
+
+    .album .scenery {
+
+      display: block;
+
+      height: 86%;
+
+      overflow: hidden;
+
+      background:
+
+        radial-gradient(
+          ellipse 82% 65% at 15% 116%,
+          #285747 98%,
+          transparent 99%
+        ),
+
+        radial-gradient(
+          ellipse 80% 75% at 95% 120%,
+          #719074 98%,
+          transparent 99%
+        ),
+
+        radial-gradient(
+          circle at 64% 34%,
+          #fff2c3 10%,
+          transparent 10.4%
+        ),
+
+        linear-gradient(
+          var(--sky),
+          #f3cc95
+        );
+
+    }
+
+    .album img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+    }
+
+
+    /* HANDWRITTEN CAPTIONS */
+
+    .album .note {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      height: 14%;
+
+      padding: 0 1%;
+
+      color: #284d3b;
+
+      font-family: "Caveat", cursive;
+
+      font-size: 4.6cqw;
+
+      font-weight: 500;
+
+      line-height: 1;
+
+    }
+
+    .album .note small {
+
+      font-size: 3.6cqw;
+
+    }
+
+
+    /* NAVIGATION ARROWS */
+
+    .album .arrows {
+
+      display: flex;
+
+      justify-content: center;
+
+      gap: 1.5rem;
+
+      margin-top: 10%;
+
+    }
+
+    .album .arrows button {
+
+      width: 50px;
+
+      height: 48px;
+
+      font: 32px/1 Arial, sans-serif;
+
+      transition: color 0.2s ease;
+
+    }
+
+    .album .arrows button:hover {
+
+      color: var(--sage);
+
+    }
+
+    .album-status {
+
+      position: absolute;
+
+      width: 1px;
+
+      height: 1px;
+
+      overflow: hidden;
+
+      clip-path: inset(50%);
+
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 820px) {
+
+      .esw-album {
+
+        grid-template-columns: 100%;
+
+        gap: 2rem;
+
+      }
+
+      .esw-album .album {
+
+        width: min(100%, 580px);
+
+        margin: auto;
+
+      }
+
+    }
+
+  `;
+
+  document.head.append(style);
+
+
+  /* =========================================================
+     GENERATE POSTCARDS
+     ========================================================= */
+
+  const deck = grid.querySelector(".deck");
+
+  const n = photos.length;
+
+  const pad = x => String(x).padStart(2, "0");
+
+  const cards = photos.map(([src, label], i) => {
+
+    const card = document.createElement("span");
+
+    card.className = "print";
+
+    card.setAttribute("aria-hidden", "true");
+
+    card.style.setProperty(
+      "--sky",
+      ["#81b5b2", "#51476e", "#df8c5d"][i % 3]
+    );
+
+    card.innerHTML = `
+
+      <span class="scenery"></span>
+
+      <span class="note"></span>
+
+    `.trim();
+
+    const img = new Image();
+
+    img.alt = "";
+
+    img.onerror = () => img.remove();
+
+    card.firstChild.append(img);
+
+    img.src = src;
+
+    const counter = document.createElement("small");
+
+    counter.textContent =
+      pad(i + 1) + " / " + pad(n);
+
+    card.lastChild.append(label, counter);
+
+    deck.append(card);
+
+    return card;
+
+  });
+
+
+  /* =========================================================
+     POSTCARD POSITIONS
+     ========================================================= */
+
+  const poses = [
+
+    "translate(2%, 0%) rotate(3deg)",
+
+    "translate(-2%, 0%) rotate(-3deg)",
+
+    "translate(-4%, 3%) rotate(-9deg)"
+
+  ];
+
+  const reduced = matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  );
+
+  let index = 0;
+
+  let busy = false;
+
+
+  function arrange() {
+
+    cards.forEach((card, i) => {
+
+      const depth = (i - index + n) % n;
+
+      card.hidden = depth > 2;
+
+      card.style.zIndex = 3 - depth;
+
+      card.style.transform = poses[depth] || "";
+
+      card.lastChild.style.visibility =
+        depth ? "hidden" : "visible";
+
+    });
+
+    grid.querySelector(".album-status").textContent =
+      photos[index][1] + ", " + (index + 1) + " of " + n;
+
+  }
+
+  arrange();
+
+
+  /* =========================================================
+     SCROLL ENTRANCE ANIMATION
+     ========================================================= */
+
+  const reveal = new IntersectionObserver(([entry]) => {
+
+    if (!entry.isIntersecting) return;
+
+    reveal.disconnect();
+
+    if (!reduced.matches && !busy) {
+
+      cards.slice(0, 3).forEach((card, i) => {
+
+        card.animate(
+
+          [
+
+            {
+              transform:
+                "translate(0%, 7%) rotate(0deg)"
+            },
+
+            {
+              transform: poses[i]
+            }
+
+          ],
+
+          {
+
+            duration: 780,
+
+            easing: "cubic-bezier(.2,.8,.25,1.12)"
+
+          }
+
+        );
+
+      });
+
+    }
+
+  });
+
+  reveal.observe(deck);
+
+
+  /* =========================================================
+     POSTCARD SHUFFLE ANIMATION
+     ========================================================= */
+
+  async function turn(step) {
+
+    if (busy) return;
+
+    const old = index;
+
+    index = (index + step + n) % n;
+
+    if (reduced.matches) return arrange();
+
+    busy = true;
+
+    const top = cards[step > 0 ? old : index];
+
+    const slide = [
+
+      {
+
+        transform: poses[0],
+
+        opacity: 1
+
+      },
+
+      {
+
+        transform:
+          "translate(13%, -8%) rotate(10deg)",
+
+        opacity: 1,
+
+        offset: 0.5
+
+      },
+
+      {
+
+        transform:
+          "translate(34%, -11%) rotate(17deg)",
+
+        opacity: 0
+
+      }
+
+    ];
+
+    const options = {
+
+      duration: 360,
+
+      easing: "ease-in-out"
+
+    };
+
+    try {
+
+      if (step > 0) {
+
+        await top.animate(
+          slide,
+          options
+        ).finished;
+
+      }
+
+      arrange();
+
+      for (let d = 0; d < 3; d++) {
+
+        const card = cards[(index + d) % n];
+
+        if (card === top && step < 0) continue;
+
+        card.animate(
+
+          [
+
+            {
+
+              transform: poses[d + step] || poses[2],
+
+              opacity: d + step > 2 ? 0 : 1
+
+            },
+
+            {
+
+              transform: poses[d],
+
+              opacity: 1
+
+            }
+
+          ],
+
+          {
+
+            duration: 360,
+
+            easing: "cubic-bezier(.2,.85,.3,1.1)"
+
+          }
+
+        );
+
+      }
+
+      if (step < 0) {
+
+        await top.animate(
+
+          slide,
+
+          {
+            ...options,
+            direction: "reverse"
+          }
+
+        ).finished;
+
+      } else {
+
+        await new Promise(
+          done => setTimeout(done, 360)
+        );
+
+      }
+
+    } finally {
+
+      busy = false;
+
+    }
+
+  }
+
+
+  /* =========================================================
+     ARROW CONTROLS
+     ========================================================= */
+
+  const [prev, next] = grid.querySelectorAll(
+    ".arrows button"
+  );
+
+  prev.onclick = () => turn(-1);
+
+  next.onclick = () => turn(1);
+
+  grid.onkeydown = e => {
+
+    if (
+      e.key === "ArrowLeft" ||
+      e.key === "ArrowRight"
+    ) {
+
+      e.preventDefault();
+
+      turn(e.key === "ArrowRight" ? 1 : -1);
+
+    }
+
+  };
+
+
+  /* =========================================================
+     CLICK AND SWIPE CONTROLS
+     ========================================================= */
+
+  let start;
+
+  let swiped = false;
+
+  deck.onpointerdown = e => {
+
+    if (!e.isPrimary) return;
+
+    start = e.clientX;
+
+    swiped = false;
+
+    deck.setPointerCapture(e.pointerId);
+
+  };
+
+  deck.onpointerup = e => {
+
+    if (!e.isPrimary) return;
+
+    const dx = e.clientX - start;
+
+    if (Math.abs(dx) > 35) {
+
+      swiped = true;
+
+      turn(dx < 0 ? 1 : -1);
+
+    }
+
+  };
+
+  deck.onclick = e => {
+
+    if (!swiped || !e.detail) turn(1);
+
+  };
+
+})();
+
