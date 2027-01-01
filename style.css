@@ -1254,3 +1254,111 @@ p {
     font-size: 2.5rem;
   }
 }
+
+/* =========================================
+   PROJECTS — COMPACT GALLERY HEADER
+   ========================================= */
+
+#projects {
+  padding: 5rem 0;
+}
+
+#projects .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 2rem;
+  row-gap: 1rem;
+}
+
+#projects .section-heading,
+#projects .esw-gallery {
+  display: contents;
+}
+
+/* Project heading */
+
+#projects .section-heading > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#projects .section-label {
+  margin-bottom: 0.8rem;
+}
+
+#projects h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Project description */
+
+#projects .section-heading > p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  max-width: 750px;
+  margin: 0;
+
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Navigation arrows */
+
+#projects .esw-arrows {
+  grid-column: 2;
+  grid-row: 1;
+
+  align-self: end;
+  justify-self: end;
+
+  gap: 12px;
+  margin: 0;
+}
+
+/* Project gallery */
+
+#projects .esw-track,
+#projects .esw-detail {
+  grid-column: 1 / -1;
+  grid-row: 3;
+
+  min-width: 0;
+  margin-top: 1.5rem;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  #projects {
+    padding: 4rem 0;
+  }
+
+  #projects .container {
+    column-gap: 0.75rem;
+  }
+
+  #projects h2 {
+    font-size: 2.2rem;
+  }
+
+  #projects .esw-arrows button {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  #projects .esw-arrows {
+    gap: 6px;
+  }
+
+  #projects .section-heading > p {
+    font-size: 1rem;
+  }
+
+}
