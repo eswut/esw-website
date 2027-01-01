@@ -632,7 +632,7 @@ document
 
   /* PASTE YOUR GOOGLE API KEY BETWEEN THE QUOTATION MARKS */
 
-  const apiKey = "PASTE_YOUR_API_KEY_HERE";
+  const apiKey = "AIzaSyA-WSZLA8UMm7_eIs5EVPOLB7vHD-GHZ_U";
 
   const calendarID = "eswutstorage@gmail.com";
 
