@@ -21,6 +21,125 @@
 
   <link rel="stylesheet" href="style.css">
 
+  <style>
+
+/* PROJECT HEADER — FINAL POSITIONING */
+
+#projects {
+  padding: 5rem 0;
+}
+
+#projects .container {
+  display: block !important;
+}
+
+#projects .esw-gallery {
+  display: block !important;
+}
+
+#projects .section-heading {
+  display: grid !important;
+
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+
+  align-items: end;
+
+  column-gap: 2rem;
+  row-gap: 1.5rem;
+
+  margin-bottom: 2rem;
+}
+
+/* Heading */
+
+#projects .section-heading > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#projects .section-label {
+  margin-bottom: 12px;
+}
+
+#projects .section-heading h2 {
+  font-size: clamp(2rem, 3.5vw, 3.5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+/* Description underneath title */
+
+#projects .section-heading > p {
+  grid-column: 1 / -1;
+  grid-row: 2;
+
+  max-width: 850px;
+
+  font-size: 1.05rem;
+  line-height: 1.6;
+
+  margin: 0;
+}
+
+/* Arrows beside title */
+
+#projects .section-heading .esw-arrows {
+  grid-column: 2;
+  grid-row: 1;
+
+  align-self: end;
+  justify-self: end;
+
+  margin: 0;
+  gap: 12px;
+}
+
+#projects .esw-arrows[hidden] {
+  display: none !important;
+}
+
+#projects .esw-arrows button {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 22px;
+}
+
+/* Gallery spacing */
+
+#projects .esw-track {
+  margin-top: 0;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+  #projects .section-heading {
+    column-gap: 12px;
+    row-gap: 18px;
+  }
+
+  #projects .section-heading h2 {
+    font-size: 2rem;
+  }
+
+  #projects .esw-arrows button {
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+  }
+
+  #projects .section-label {
+    font-size: 0.7rem;
+  }
+
+}
+
+</style>
+
 <!-- =========================================
      ESW PROJECT GALLERY
      ========================================= -->
@@ -237,6 +356,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const track = grid.querySelector(".esw-track");
   const arrows = grid.querySelector(".esw-arrows");
+  document.querySelector("#projects .section-heading")
+  .appendChild(arrows);
   const detail = grid.querySelector(".esw-detail");
   const back = grid.querySelector(".esw-back");
 
@@ -351,7 +472,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 </script>  
-  
+
 </head>
 
 <body>
