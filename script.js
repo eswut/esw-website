@@ -531,4 +531,93 @@ document
 
     });
 
+     /* =========================================================
+   LIVE GOOGLE CALENDAR
+   ========================================================= */
+
+;(() => {
+
+  const calendarID = "eswutstorage@gmail.com";
+
+  const calendarURL =
+    "https://calendar.google.com/calendar/embed?" +
+    "src=" + encodeURIComponent(calendarID) +
+    "&ctz=America%2FChicago" +
+    "&showTitle=0" +
+    "&showPrint=0" +
+    "&showCalendars=0" +
+    "&showTz=0" +
+    "&showTabs=0" +
+    "&color=%23315c45";
+
+  const eventsLayout = document.querySelector(
+    "#events .events-layout"
+  );
+
+  if (!eventsLayout) return;
+
+  eventsLayout.className = "live-events-layout";
+
+  eventsLayout.innerHTML = `
+
+    <!-- LEFT: UPCOMING EVENTS -->
+
+    <div class="upcoming-panel">
+
+      <p class="upcoming-label">
+        ESW AT UT AUSTIN
+      </p>
+
+      <h3>Upcoming events.</h3>
+
+      <iframe
+        class="agenda-calendar"
+        title="Upcoming ESW events"
+        src="${calendarURL}&mode=AGENDA">
+      </iframe>
+
+      <a
+        class="subscribe-calendar"
+        href="https://calendar.google.com/calendar/r?cid=${encodeURIComponent(calendarID)}"
+        target="_blank"
+        rel="noopener">
+
+        Add to Google Calendar ↗
+
+      </a>
+
+    </div>
+
+    <!-- RIGHT: MONTHLY CALENDAR -->
+
+    <div class="monthly-panel">
+
+      <iframe
+        class="monthly-calendar"
+        title="ESW monthly calendar"
+        src="${calendarURL}&mode=MONTH">
+      </iframe>
+
+    </div>
+
+  `;
+
+  // Refresh every five minutes
+
+  setInterval(() => {
+
+    if (document.hidden) return;
+
+    eventsLayout.querySelectorAll("iframe").forEach(frame => {
+
+      if (document.activeElement !== frame) {
+        frame.src = frame.src;
+      }
+
+    });
+
+  }, 300000);
+
+})();
+
   });
