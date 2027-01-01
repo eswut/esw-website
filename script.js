@@ -1287,7 +1287,7 @@ document
 
       inset: 0;
 
-      background: #fff9eb;
+      background: #EEDDBF;
 
       padding: 2.5% 2.5% 0;
 
