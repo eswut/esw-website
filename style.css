@@ -1362,3 +1362,176 @@ p {
   }
 
 }
+/* =========================================================
+   LIVE EVENTS SECTION
+   ========================================================= */
+
+.live-events-layout {
+
+  display: grid;
+
+  grid-template-columns: 0.8fr 1.2fr;
+
+  gap: 2rem;
+
+  align-items: stretch;
+
+}
+
+
+/* LEFT PANEL */
+
+.upcoming-panel {
+
+  background: var(--forest);
+
+  color: var(--cream);
+
+  padding: 2.5rem;
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  border-radius: 20px;
+
+}
+
+.upcoming-label {
+
+  color: var(--sage-light);
+
+  font-size: 0.8rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+  margin-bottom: 1.5rem;
+
+}
+
+.upcoming-panel h3 {
+
+  color: var(--cream-light);
+
+  font-size: clamp(2rem, 3vw, 3rem);
+
+  letter-spacing: -0.05em;
+
+  margin-bottom: 2rem;
+
+}
+
+
+/* UPCOMING EVENTS LIST */
+
+.agenda-calendar {
+
+  width: 100%;
+
+  min-height: 380px;
+
+  flex: 1;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: white;
+
+}
+
+
+/* SUBSCRIBE BUTTON */
+
+.subscribe-calendar {
+
+  display: inline-block;
+
+  align-self: flex-start;
+
+  margin-top: 2rem;
+
+  color: var(--cream);
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  border-bottom: 1px solid var(--sage);
+
+  padding-bottom: 4px;
+
+  transition: color 0.2s ease;
+
+}
+
+.subscribe-calendar:hover {
+
+  color: var(--sage);
+
+}
+
+
+/* RIGHT PANEL */
+
+.monthly-panel {
+
+  background: white;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  min-width: 0;
+
+  min-height: 600px;
+
+  border: 1px solid var(--border);
+
+}
+
+.monthly-calendar {
+
+  display: block;
+
+  width: 100%;
+
+  height: 100%;
+
+  min-height: 600px;
+
+  border: none;
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+  .live-events-layout {
+
+    grid-template-columns: 1fr;
+
+    gap: 1.5rem;
+
+  }
+
+  .upcoming-panel {
+
+    padding: 1.5rem;
+
+  }
+
+  .monthly-panel,
+  .monthly-calendar {
+
+    min-height: 500px;
+
+  }
+
+}
