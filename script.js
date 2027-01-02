@@ -1821,3 +1821,138 @@ document
 
 })();
 
+/* =========================================================
+   COMBINED JOIN SECTION AND FOOTER
+   ========================================================= */
+
+;(() => {
+
+  /* SOCIAL LINKS */
+
+  const socialLinks = {
+
+    linkedin:
+      "https://www.linkedin.com/company/engineersforasustainableworldutaustin/",
+
+    instagram:
+      "https://www.instagram.com/eswut/",
+
+    email:
+      "mailto:eswut.engr@gmail.com",
+
+    slack:
+      "https://esw-utexas.slack.com"
+
+  };
+
+
+  /* REMOVE OLD JOIN SECTION */
+
+  document.querySelector(".join-section")?.remove();
+
+  const footer = document.querySelector(".site-footer");
+
+  if (!footer) return;
+
+  footer.id = "join";
+
+  footer.className = "esw-footer";
+
+
+  /* FOOTER CONTENT */
+
+  footer.innerHTML = `
+
+    <div class="container">
+
+      <div class="esw-footer-top">
+
+        <div class="esw-footer-intro">
+
+          <p class="esw-footer-label">
+            ENGINEERS FOR A SUSTAINABLE WORLD
+          </p>
+
+          <h2>
+            You don't need to be an engineer
+            to engineer change.
+          </h2>
+
+          <p class="esw-footer-description">
+            Open to all majors, backgrounds,
+            and experience levels.
+          </p>
+
+        </div>
+
+
+        <nav class="esw-footer-column"
+             aria-label="Explore">
+
+          <a href="#about">About</a>
+
+          <a href="#projects">Projects</a>
+
+          <a href="#events">Events</a>
+
+          <a href="#community">Community</a>
+
+        </nav>
+
+
+        <nav class="esw-footer-column"
+             aria-label="Connect">
+
+          <a href="${socialLinks.linkedin}"
+             target="_blank"
+             rel="noopener">
+            LinkedIn ↗
+          </a>
+
+          <a href="${socialLinks.instagram}"
+             target="_blank"
+             rel="noopener">
+            Instagram ↗
+          </a>
+
+          <a href="${socialLinks.slack}"
+             target="_blank"
+             rel="noopener">
+            Slack ↗
+          </a>
+
+          <a href="${socialLinks.email}">
+            Email ↗
+          </a>
+
+        </nav>
+
+      </div>
+
+
+      <div class="esw-footer-bottom">
+
+        <div>
+
+          <p>
+            © ${new Date().getFullYear()}
+            ESW at UT Austin
+          </p>
+
+          <p>
+            The University of Texas at Austin
+          </p>
+
+        </div>
+
+        <a href="#home" class="esw-footer-logo">
+          ESW
+        </a>
+
+      </div>
+
+    </div>
+
+  `;
+
+})();
