@@ -1535,3 +1535,451 @@ p {
   }
 
 }
+/* =========================================================
+   ESW FOOTER
+   ========================================================= */
+
+.esw-footer {
+
+  background: var(--sage-light);
+
+  color: var(--brown-dark);
+
+  padding: 6rem 0 3rem;
+
+}
+
+
+/* MAIN FOOTER LAYOUT */
+
+.esw-footer-top {
+
+  display: grid;
+
+  grid-template-columns: 2fr 0.7fr 0.8fr;
+
+  align-items: start;
+
+  gap: 5rem;
+
+  padding-bottom: 5rem;
+
+}
+
+
+/* =========================================================
+   LEFT SECTION
+   ========================================================= */
+
+.esw-footer-label {
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+
+  color: var(--forest);
+
+  margin-bottom: 1.5rem;
+
+}
+
+.esw-footer-intro h2 {
+
+  font-family: "Manrope", sans-serif;
+
+  font-size: clamp(2.2rem, 3.2vw, 3.4rem);
+
+  font-weight: 700;
+
+  line-height: 1.12;
+
+  letter-spacing: -0.05em;
+
+  max-width: 560px;
+
+  margin-bottom: 1.5rem;
+
+  color: var(--brown-dark);
+
+}
+
+.esw-footer-description {
+
+  font-size: 1rem;
+
+  color: var(--brown-dark);
+
+  margin: 0;
+
+}
+
+
+/* =========================================================
+   MIDDLE NAVIGATION
+   ========================================================= */
+
+.esw-footer-nav {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 1.2rem;
+
+}
+
+.esw-footer-nav a {
+
+  position: relative;
+
+  font-size: 1.25rem;
+
+  font-weight: 500;
+
+  color: var(--brown-dark);
+
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+
+}
+
+.esw-footer-nav a:hover {
+
+  color: var(--forest);
+
+}
+
+
+/* ANIMATED UNDERLINE */
+
+.esw-footer-nav a::after {
+
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+
+  bottom: -3px;
+
+  height: 1px;
+
+  width: 100%;
+
+  background: var(--forest);
+
+  transform: scaleX(0);
+
+  transform-origin: left;
+
+  transition: transform 0.3s ease;
+
+}
+
+.esw-footer-nav a:hover::after {
+
+  transform: scaleX(1);
+
+}
+
+
+/* =========================================================
+   LINKTREE BUTTON
+   ========================================================= */
+
+.esw-footer-actions {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: flex-start;
+
+  gap: 1.5rem;
+
+}
+
+.esw-linktree-button {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 1rem;
+
+  padding: 1rem 1.8rem;
+
+  background: var(--forest);
+
+  color: var(--cream-light);
+
+  border-radius: 100px;
+
+  font-size: 1.05rem;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+  text-decoration: none;
+
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+
+}
+
+.esw-linktree-button:hover {
+
+  background: var(--brown-dark);
+
+  transform: translateY(-3px);
+
+}
+
+.esw-linktree-button i {
+
+  font-size: 0.85rem;
+
+  transition: transform 0.3s ease;
+
+}
+
+.esw-linktree-button:hover i {
+
+  transform: translate(3px, -3px);
+
+}
+
+
+/* CONTACT LINK */
+
+.esw-contact-link {
+
+  color: var(--brown-dark);
+
+  font-size: 1.1rem;
+
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+
+}
+
+.esw-contact-link:hover {
+
+  color: var(--forest);
+
+}
+
+
+/* =========================================================
+   BOTTOM DIVIDER
+   ========================================================= */
+
+.esw-footer-bottom {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: flex-start;
+
+  border-top: 1px solid rgba(49, 92, 69, 0.4);
+
+  padding-top: 2rem;
+
+}
+
+.esw-copyright {
+
+  margin: 0 0 1.5rem;
+
+  color: var(--brown-dark);
+
+  font-size: 0.95rem;
+
+  font-weight: 500;
+
+}
+
+
+/* =========================================================
+   SOCIAL MEDIA ICONS
+   ========================================================= */
+
+.esw-socials {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 1.5rem;
+
+}
+
+.esw-socials a {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--forest);
+
+  font-size: 1.35rem;
+
+  text-decoration: none;
+
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+
+}
+
+.esw-socials a:hover {
+
+  color: var(--brown-dark);
+
+  transform: translateY(-4px);
+
+}
+
+
+/* =========================================================
+   ESW WORDMARK
+   ========================================================= */
+
+.esw-footer-logo {
+
+  font-family: "Manrope", sans-serif;
+
+  font-size: 4rem;
+
+  font-weight: 800;
+
+  letter-spacing: -0.065em;
+
+  line-height: 1;
+
+  color: var(--forest);
+
+  text-decoration: none;
+
+  transition: opacity 0.3s ease;
+
+}
+
+.esw-footer-logo:hover {
+
+  opacity: 0.65;
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 950px) {
+
+  .esw-footer {
+
+    padding: 4rem 0 2.5rem;
+
+  }
+
+  .esw-footer-top {
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 3rem 2rem;
+
+    padding-bottom: 3rem;
+
+  }
+
+  .esw-footer-intro {
+
+    grid-column: 1 / -1;
+
+  }
+
+  .esw-footer-nav a {
+
+    font-size: 1.1rem;
+
+  }
+
+  .esw-footer-logo {
+
+    font-size: 3rem;
+
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .esw-footer-top {
+
+    gap: 2.5rem 1rem;
+
+  }
+
+  .esw-linktree-button {
+
+    font-size: 0.9rem;
+
+    padding: 0.85rem 1.1rem;
+
+    gap: 0.6rem;
+
+  }
+
+  .esw-socials {
+
+    gap: 1.2rem;
+
+  }
+
+  .esw-socials a {
+
+    font-size: 1.2rem;
+
+  }
+
+  .esw-footer-logo {
+
+    font-size: 2.5rem;
+
+  }
+
+  .esw-copyright {
+
+    font-size: 0.8rem;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .esw-footer *,
+  .esw-footer *::after {
+
+    transition: none;
+
+  }
+
+}
