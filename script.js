@@ -1859,13 +1859,69 @@ document
   footer.className = "esw-footer";
 
 
-  /* FOOTER CONTENT */
+ /* =========================================================
+   ESW FOOTER
+   ========================================================= */
+
+;(() => {
+
+  /* EDIT SOCIAL LINKS HERE */
+
+  const socialLinks = {
+
+    linktree:
+      "https://linktr.ee/eswut",
+
+    linkedin:
+      "https://www.linkedin.com/company/engineersforasustainableworldutaustin/",
+
+    instagram:
+      "https://www.instagram.com/eswut/",
+
+    slack:
+      "https://esw-utexas.slack.com",
+
+    email:
+      "mailto:eswut.engr@gmail.com"
+
+  };
+
+
+  /* LOAD SOCIAL MEDIA ICONS */
+
+  const iconStyles = document.createElement("link");
+
+  iconStyles.rel = "stylesheet";
+
+  iconStyles.href =
+    "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css";
+
+  document.head.appendChild(iconStyles);
+
+
+  /* REMOVE OLD JOIN SECTION */
+
+  const footer = document.querySelector(".site-footer");
+
+  if (!footer) return;
+
+  document.querySelector(".join-section")?.remove();
+
+  footer.id = "join";
+
+  footer.className = "esw-footer";
+
+
+  /* CREATE FOOTER */
 
   footer.innerHTML = `
 
     <div class="container">
 
       <div class="esw-footer-top">
+
+
+        <!-- LEFT: MISSION STATEMENT -->
 
         <div class="esw-footer-intro">
 
@@ -1886,8 +1942,10 @@ document
         </div>
 
 
-        <nav class="esw-footer-column"
-             aria-label="Explore">
+        <!-- MIDDLE: NAVIGATION -->
+
+        <nav class="esw-footer-nav"
+             aria-label="Footer navigation">
 
           <a href="#about">About</a>
 
@@ -1900,53 +1958,102 @@ document
         </nav>
 
 
-        <nav class="esw-footer-column"
-             aria-label="Connect">
+        <!-- RIGHT: JOIN -->
 
-          <a href="${socialLinks.linkedin}"
-             target="_blank"
-             rel="noopener">
-            LinkedIn ↗
+        <div class="esw-footer-actions">
+
+          <a
+            class="esw-linktree-button"
+            href="${socialLinks.linktree}"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Join ESW
+
+            <i class="fa-solid fa-arrow-up-right-from-square"
+               aria-hidden="true"></i>
+
           </a>
 
-          <a href="${socialLinks.instagram}"
-             target="_blank"
-             rel="noopener">
-            Instagram ↗
+          <a
+            class="esw-contact-link"
+            href="${socialLinks.email}">
+
+            Contact us ↗
+
           </a>
 
-          <a href="${socialLinks.slack}"
-             target="_blank"
-             rel="noopener">
-            Slack ↗
-          </a>
-
-          <a href="${socialLinks.email}">
-            Email ↗
-          </a>
-
-        </nav>
+        </div>
 
       </div>
 
 
+      <!-- BOTTOM SECTION -->
+
       <div class="esw-footer-bottom">
 
-        <div>
+        <div class="esw-footer-left">
 
-          <p>
-            © ${new Date().getFullYear()}
-            ESW at UT Austin
+          <p class="esw-copyright">
+            © ${new Date().getFullYear()} ESW at UT Austin
           </p>
 
-          <p>
-            The University of Texas at Austin
-          </p>
+
+          <!-- SOCIAL MEDIA ICONS -->
+
+          <div class="esw-socials">
+
+            <a href="${socialLinks.instagram}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram">
+
+              <i class="fa-brands fa-instagram"
+                 aria-hidden="true"></i>
+
+            </a>
+
+            <a href="${socialLinks.linkedin}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn">
+
+              <i class="fa-brands fa-linkedin"
+                 aria-hidden="true"></i>
+
+            </a>
+
+            <a href="${socialLinks.slack}"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Slack">
+
+              <i class="fa-brands fa-slack"
+                 aria-hidden="true"></i>
+
+            </a>
+
+            <a href="${socialLinks.email}"
+               aria-label="Email">
+
+              <i class="fa-solid fa-envelope"
+                 aria-hidden="true"></i>
+
+            </a>
+
+          </div>
 
         </div>
 
-        <a href="#home" class="esw-footer-logo">
+
+        <!-- RIGHT WORDMARK -->
+
+        <a href="#home"
+           class="esw-footer-logo"
+           aria-label="Back to home">
+
           ESW
+
         </a>
 
       </div>
