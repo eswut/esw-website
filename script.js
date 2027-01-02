@@ -1821,42 +1821,6 @@ document
 
 })();
 
-/* =========================================================
-   COMBINED JOIN SECTION AND FOOTER
-   ========================================================= */
-
-;(() => {
-
-  /* SOCIAL LINKS */
-
-  const socialLinks = {
-
-    linkedin:
-      "https://www.linkedin.com/company/engineersforasustainableworldutaustin/",
-
-    instagram:
-      "https://www.instagram.com/eswut/",
-
-    email:
-      "mailto:eswut.engr@gmail.com",
-
-    slack:
-      "https://esw-utexas.slack.com"
-
-  };
-
-
-  /* REMOVE OLD JOIN SECTION */
-
-  document.querySelector(".join-section")?.remove();
-
-  const footer = document.querySelector(".site-footer");
-
-  if (!footer) return;
-
-  footer.id = "join";
-
-  footer.className = "esw-footer";
 
 
  /* =========================================================
