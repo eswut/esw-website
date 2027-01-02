@@ -1894,8 +1894,7 @@ document
           </p>
 
           <h2>
-            You don't need to be an engineer
-            to engineer change.
+           Get involved with ESW.
           </h2>
 
           <p class="esw-footer-description">
